@@ -1,0 +1,15 @@
+# Build outputs
+build/
+dist/
+Debug/
+Release/
+
+# IDE files
+.vscode/
+.idea/
+*.user
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
