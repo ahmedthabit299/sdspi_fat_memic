@@ -47,6 +47,9 @@
 #include "definitions.h"
 #include "device.h"
 
+#if (SYS_TIME_USE_TMR1 == 1)
+#include "peripheral/tmr1/plib_tmr1.h"
+#endif
 
 
 // ****************************************************************************
@@ -260,15 +263,18 @@ static const SYS_FS_REGISTRATION_TABLE sysFSInit [ SYS_FS_MAX_FILE_SYSTEM_TYPE ]
 // *****************************************************************************
 // <editor-fold defaultstate="collapsed" desc="SYS_TIME Initialization Data">
 
-static const SYS_TIME_PLIB_INTERFACE sysTimePlibAPI = {
-    .timerCallbackSet = (SYS_TIME_PLIB_CALLBACK_REGISTER)CORETIMER_CallbackSet,
-    .timerStart = (SYS_TIME_PLIB_START)CORETIMER_Start,
-    .timerStop = (SYS_TIME_PLIB_STOP)CORETIMER_Stop ,
-    .timerFrequencyGet = (SYS_TIME_PLIB_FREQUENCY_GET)CORETIMER_FrequencyGet,
-    .timerPeriodSet = (SYS_TIME_PLIB_PERIOD_SET)NULL,
-    .timerCompareSet = (SYS_TIME_PLIB_COMPARE_SET)CORETIMER_CompareSet,
-    .timerCounterGet = (SYS_TIME_PLIB_COUNTER_GET)CORETIMER_CounterGet,
-};
+//comment1
+//static const SYS_TIME_PLIB_INTERFACE sysTimePlibAPI = {
+//    .timerCallbackSet = (SYS_TIME_PLIB_CALLBACK_REGISTER)CORETIMER_CallbackSet,
+//    .timerStart = (SYS_TIME_PLIB_START)CORETIMER_Start,
+//    .timerStop = (SYS_TIME_PLIB_STOP)CORETIMER_Stop ,
+//    .timerFrequencyGet = (SYS_TIME_PLIB_FREQUENCY_GET)CORETIMER_FrequencyGet,
+//    .timerPeriodSet = (SYS_TIME_PLIB_PERIOD_SET)NULL,
+//    .timerCompareSet = (SYS_TIME_PLIB_COMPARE_SET)CORETIMER_CompareSet,
+//    .timerCounterGet = (SYS_TIME_PLIB_COUNTER_GET)CORETIMER_CounterGet,
+//};
+
+extern const SYS_TIME_PLIB_INTERFACE sysTimePlibAPI;
 
 static const SYS_TIME_INIT sysTimeInitData =
 {
@@ -312,7 +318,16 @@ void SYS_Initialize ( void* data )
 
 	GPIO_Initialize();
 
+    //comment2
+//    CORETIMER_Initialize();
+    #if (SYS_TIME_USE_TMR1 == 1)
+    TMR1_Initialize();
+    #else
     CORETIMER_Initialize();
+    #endif
+
+    
+    
 	SPI3_Initialize();
 
 	BSP_Initialize();
