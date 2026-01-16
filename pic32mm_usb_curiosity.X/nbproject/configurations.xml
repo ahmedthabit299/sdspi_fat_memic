@@ -233,6 +233,7 @@
       </logicalFolder>
       <itemPath>../src/app.c</itemPath>
       <itemPath>../src/main.c</itemPath>
+      <itemPath>../src/sys_time_plib_select.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

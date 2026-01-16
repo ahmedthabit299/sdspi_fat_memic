@@ -63,6 +63,15 @@ extern "C" {
 #define LED_TOGGLE()                        LED1_Toggle()
 #define SWITCH_GET()                        SWITCH1_Get()
 #define SWITCH_STATUS_PRESSED               SWITCH1_STATE_PRESSED
+    
+ /* 0 = use CoreTimer as SYS_TIME timebase
+ * 1 = use TMR1 as SYS_TIME timebase
+  * Later, you can change it to (0) to go back to CoreTimer.
+ */
+#define SYS_TIME_USE_TMR1   (1)
+   
+    
+ 
 #define BUFFER_ATTRIBUTES    
 
 //DOM-IGNORE-BEGIN
