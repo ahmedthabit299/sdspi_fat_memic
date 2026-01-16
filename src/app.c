@@ -127,7 +127,7 @@ void APP_Initialize ( void )
     appData.state = APP_WAIT_SWITCH_PRESS; 
     
     /* Wait for the switch status to return to the default "not pressed" state */
-    while(SWITCH_GET() == SWITCH_STATUS_PRESSED);
+    //while(SWITCH_GET() == SWITCH_STATUS_PRESSED);
 }
 
 
@@ -146,7 +146,7 @@ void APP_Tasks ( void )
     switch ( appData.state )
     {
         case APP_WAIT_SWITCH_PRESS:
-            if (SWITCH_GET() == SWITCH_STATUS_PRESSED)
+            if (1/*SWITCH_GET() == SWITCH_STATUS_PRESSED*/)
             {
                 appData.state = APP_MOUNT_DISK;
             }
