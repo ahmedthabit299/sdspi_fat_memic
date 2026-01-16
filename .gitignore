@@ -13,3 +13,9 @@ Release/
 # OS
 .DS_Store
 Thumbs.db
+
+
+**/nbproject/private/
+**/nbproject/Makefile-genesis.properties
+**/nbproject/Makefile-*
+
